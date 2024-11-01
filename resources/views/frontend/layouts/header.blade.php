@@ -213,19 +213,17 @@
                                 <div class="navbar-collapse">
                                     <div class="nav-inner">
                                         <ul class="nav main-menu menu navbar-nav">
-                                            <li class="{{ Request::path() == 'home' ? 'active' : '' }}"><a
-                                                    href="{{ route('home') }}">Home</a></li>
-                                            {{-- <li class="{{ Request::path() == 'about-us' ? 'active' : '' }}"><a
-                                                    href="{{ route('about-us') }}">About Us</a></li> --}}
-                                            <li class="@if (Request::path() == 'product-grids' || Request::path() == 'product-lists') active @endif"><a
-                                                    href="{{ route('product-grids') }}">Products</a><span
-                                                    class="new">New</span></li>
-                                            {{ Helper::getHeaderCategory() }}
-                                            {{-- <li class="{{ Request::path() == 'blog' ? 'active' : '' }}"><a
-                                                    href="{{ route('blog') }}">Blog</a></li> --}}
-
-                                            <li class="{{ Request::path() == 'contact' ? 'active' : '' }}"><a
-                                                    href="{{ route('contact') }}">Contact Us</a></li>
+                                            @php
+                                                $categories = DB::table('categories')
+                                                    ->where('status', 'active')
+                                                    ->where('is_parent', 1)
+                                                    ->get();
+                                            @endphp
+                                            @foreach($categories as $cat)
+                                                <li class="@if(Request::path() == 'product-grids/'.$cat->slug || Request::path() == 'product-lists/'.$cat->slug) active @endif">
+                                                    <a href="{{ route('product-grids') }}?category={{ $cat->slug }}">{{ $cat->title }}</a>
+                                                </li>
+                                            @endforeach
                                         </ul>
                                     </div>
                                 </div>

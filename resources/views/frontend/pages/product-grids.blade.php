@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 
-@section('title','E-SHOP || PRODUCT PAGE')
+@section('title','Zaman Shop || PRODUCT PAGE')
 
 @section('main-content')
 	<!-- Breadcrumbs -->
@@ -33,7 +33,7 @@
                                     <h3 class="title">Categories</h3>
                                     <ul class="categor-list">
 										@php
-											// $category = new Category();
+
 											$menu=App\Models\Category::getAllParentWithChild();
 										@endphp
 										@if($menu)
@@ -53,11 +53,7 @@
 											@endforeach
 										</li>
 										@endif
-                                        {{-- @foreach(Helper::productCategoryList('products') as $cat)
-                                            @if($cat->is_parent==1)
-												<li><a href="{{route('product-cat',$cat->slug)}}">{{$cat->title}}</a></li>
-											@endif
-                                        @endforeach --}}
+
                                     </ul>
                                 </div>
                                 <!--/ End Single Widget -->
@@ -68,7 +64,7 @@
                                             <div class="price-filter-inner">
                                                 @php
                                                     $max=DB::table('products')->max('price');
-                                                    // dd($max);
+                                                    
                                                 @endphp
                                                 <div id="slider-range" data-min="0" data-max="{{$max}}"></div>
                                                 <div class="product_filter">
