@@ -112,8 +112,8 @@
 //     Route::get('blog-cat/{slug}', [FrontendController::class, 'blogByCategory'])->name('blog.category');
 //     Route::get('blog-tag/{slug}', [FrontendController::class, 'blogByTag'])->name('blog.tag');
 
-// // NewsLetter
-//     Route::post('/subscribe', [FrontendController::class, 'subscribe'])->name('subscribe');
+// NewsLetter
+    Route::post('/subscribe', [FrontendController::class, 'subscribe'])->name('subscribe');
 
 // Product Review
     Route::resource('/review', 'ProductReviewController');

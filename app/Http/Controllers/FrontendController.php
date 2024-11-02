@@ -97,9 +97,11 @@ class FrontendController extends Controller
         $recent_products = Product::where('status', 'active')->orderBy('id', 'DESC')->limit(3)->get();
         // Sort by number
         if (!empty($_GET['show'])) {
-            $products = $products->where('status', 'active')->paginate($_GET['show']);
+            // $products = $products->where('status', 'active')->paginate($_GET['show']);
+            $products = $products->where('status', 'active')->get();
         } else {
-            $products = $products->where('status', 'active')->paginate(9);
+            // $products = $products->where('status', 'active')->paginate(9);
+            $products = $products->where('status', 'active')->get();
         }
         // Sort by name , price, category
         // dd($recent_products);

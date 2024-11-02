@@ -37,6 +37,8 @@
                         });
                     @endphp
 
+
+
                     {{-- Display products by category --}}
                     @foreach ($grouped_products as $category_name => $category_products)
                         <div class="category-section mb-4">
@@ -56,7 +58,7 @@
                                                     <img class="hover-img" src="{{ $photo[0] }}"
                                                         alt="{{ $photo[0] }}">
                                                     @if ($product->discount)
-                                                        <span class="price-dec">{{ $product->discount }} % Off</span>
+                                                        <span class="price-dec" style="background-color: #87CEEB;">{{ $product->discount }} % Off</span>
                                                     @endif
                                                 </a>
                                                 <div class="button-head">
@@ -94,17 +96,18 @@
                                     </div>
                                 @endforeach
                             </div>
+                            {{-- <div class="row">
+                                <div class="col-md-12 justify-content-center d-flex">
+                                    {{ $products->links() }}
+                                </div>
+                            </div> --}}
                         </div>
                     @endforeach
                 @else
                     <h4 class="text-warning" style="margin:100px auto;">There are no products.</h4>
                 @endif
 
-                <div class="row">
-                    <div class="col-md-12 justify-content-center d-flex">
-                        {{ $products->appends($_GET)->links() }}
-                    </div>
-                </div>
+
             </div>
         </section>
     </form>

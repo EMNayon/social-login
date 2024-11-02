@@ -63,7 +63,7 @@
                             $settings = DB::table('settings')->get();
                         @endphp
                         <a href="{{ route('home') }}"><img
-                                src="@foreach ($settings as $data) {{ $data->logo }} @endforeach" alt="logo"></a>
+                                src="@foreach ($settings as $data) {{ $data->logo }} @endforeach" alt="logo" style="width: 100px;"></a>
                     </div>
                     <!--/ End Logo -->
                     <!-- Search Form -->
@@ -202,7 +202,7 @@
         </div>
     </div>
     <!-- Header Inner -->
-    <div class="header-inner">
+    <div class="header-inner" style="background-color: white; border-top: 1px solid gray;">
         <div class="container">
             <div class="cat-nav-head">
                 <div class="row">
@@ -219,9 +219,22 @@
                                                     ->where('is_parent', 1)
                                                     ->get();
                                             @endphp
-                                            @foreach($categories as $cat)
-                                                <li class="@if(Request::path() == 'product-grids/'.$cat->slug || Request::path() == 'product-lists/'.$cat->slug) active @endif">
-                                                    <a href="{{ route('product-grids') }}?category={{ $cat->slug }}">{{ $cat->title }}</a>
+                                            @foreach ($categories as $cat)
+                                                {{-- <a href="{{ route('product-grids') }}?category={{ $cat->slug }}">
+                                                <img src="{{ asset($cat->photo) }}"
+                                                     alt="{{ $cat->title }}"
+                                                     style="width: 50px; margin-right: 5px;">
+                                                {{ $cat->title }}
+                                            </a> --}}
+                                                <li  class="@if (Request::path() == 'product-grids/' . $cat->slug || Request::path() == 'product-lists/' . $cat->slug) active @endif">
+                                                    <a
+                                                    style="color:black;"
+                                                        href="{{ route('product-grids') }}?category={{ $cat->slug }}">
+                                                        <img src="{{ asset($cat->photo) }}"
+                                                            alt="{{ $cat->title }}"
+                                                            style="width: 40px; height: 40px; margin-right: 5px;">
+                                                        {{ $cat->title }}
+                                                    </a>
                                                 </li>
                                             @endforeach
                                         </ul>
