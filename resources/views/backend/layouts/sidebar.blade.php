@@ -127,8 +127,8 @@
             <i class="fas fa-comments"></i>
             <span>Reviews</span></a>
     </li>
-    
 
+{{-- 
     <!-- Divider -->
     <hr class="sidebar-divider">
 
@@ -180,7 +180,7 @@
             <a class="collapse-item" href="{{route('post-tag.create')}}">Add Tag</a>
             </div>
         </div>
-    </li>
+    </li> --}}
 
       <!-- Comments -->
       <li class="nav-item">

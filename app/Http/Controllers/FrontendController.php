@@ -102,6 +102,7 @@ class FrontendController extends Controller
             $products = $products->where('status', 'active')->paginate(9);
         }
         // Sort by name , price, category
+        // dd($recent_products);
 
         return view('frontend.pages.product-grids')->with('products', $products)->with('recent_products', $recent_products);
     }
