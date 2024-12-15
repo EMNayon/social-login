@@ -31,6 +31,8 @@
 								<th>NAME</th>
 								<th class="text-center">UNIT PRICE</th>
 								<th class="text-center">QUANTITY</th>
+                                <th class="text-center">COLOR</th>
+                                <th class="text-center">SIZE</th>
 								<th class="text-center">TOTAL</th>
 								<th class="text-center"><i class="ti-trash remove-icon"></i></th>
 							</tr>
@@ -40,6 +42,7 @@
 								@csrf
 								@if(Helper::getAllProductFromCart())
 									@foreach(Helper::getAllProductFromCart() as $key=>$cart)
+                                        {{-- @dd($cart) --}}
 										<tr>
 											@php
 											$photo=explode(',',$cart->product['photo']);
@@ -67,6 +70,10 @@
 												</div>
 												<!--/ End Input Order -->
 											</td>
+                                            <td>{{$cart['color']}}</td>
+                                            <td>{{$cart['size']}}</td>
+                                            {{-- <input type="hidden" name="color" value="{{$cart['color']}}"> --}}
+                                            {{-- <input type="hidden" name="size" value="{{$cart['size']}}"> --}}
 											<td class="total-amount cart_single_price" data-title="Total"><span class="money">${{$cart['amount']}}</span></td>
 
 											<td class="action" data-title="Remove"><a href="{{route('cart-delete',$cart->id)}}"><i class="ti-trash remove-icon"></i></a></td>
@@ -200,7 +207,7 @@
 	<!-- End Shop Newsletter -->
 
 	<!-- Start Shop Newsletter  -->
-	@include('frontend.layouts.newsletter')
+	{{-- @include('frontend.layouts.newsletter') --}}
 	<!-- End Shop Newsletter -->
 
 @endsection

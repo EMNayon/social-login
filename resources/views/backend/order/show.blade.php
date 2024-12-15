@@ -8,6 +8,8 @@
   </h5>
   <div class="card-body">
     @if($order)
+
+    {{-- @dd($order) --}}
     <table class="table table-striped table-hover">
       <thead>
         <tr>
@@ -29,7 +31,11 @@
             <td>{{$order->first_name}} {{$order->last_name}}</td>
             <td>{{$order->email}}</td>
             <td>{{$order->quantity}}</td>
-            <td>${{$order->shipping->price}}</td>
+            {{-- <td>${{$order->shipping->price}}</td> --}}
+            <td>
+                {{ $order->shipping && $order->shipping->price ? '$' . $order->shipping->price : 'N/A' }}
+            </td>
+
             <td>${{number_format($order->total_amount,2)}}</td>
             <td>
                 @if($order->status=='new')
@@ -75,12 +81,21 @@
                         <td> : {{$order->quantity}}</td>
                     </tr>
                     <tr>
+                        <td>Color</td>
+                        <td> : {{$order->color}}</td>
+                    </tr>
+                    <tr>
+                        <td>Size</td>
+                        <td> : {{$order->size}}</td>
+                    </tr>
+                    <tr>
                         <td>Order Status</td>
                         <td> : {{$order->status}}</td>
                     </tr>
                     <tr>
                         <td>Shipping Charge</td>
-                        <td> : $ {{$order->shipping->price}}</td>
+                        <td> : $ {{$order->shipping->price ?? "N/A"}}</td>
+
                     </tr>
                     <tr>
                       <td>Coupon</td>

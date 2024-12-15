@@ -46,8 +46,7 @@
                             <div class="row">
                                 @foreach ($category_products as $product)
                                     <div class="col-lg-3 col-md-6 col-12">
-                                        <div class="single-product">
-                                            {{-- Existing product card code --}}
+                                        <div class="single-product border p-2">
                                             <div class="product-img">
                                                 <a href="{{ route('product-detail', $product->slug) }}">
                                                     @php
@@ -61,26 +60,8 @@
                                                         <span class="price-dec" style="background-color: #87CEEB;">{{ $product->discount }} % Off</span>
                                                     @endif
                                                 </a>
-                                                <div class="button-head">
-                                                    <div class="product-action">
-                                                        <a data-toggle="modal" data-target="#{{ $product->id }}"
-                                                            title="Quick View" href="#"><i
-                                                                class=" ti-eye"></i><span>Quick
-                                                                Shop</span></a>
-                                                        <a title="Wishlist"
-                                                            href="{{ route('add-to-wishlist', $product->slug) }}"
-                                                            class="wishlist" data-id="{{ $product->id }}"><i
-                                                                class=" ti-heart "></i><span>Add to Wishlist</span></a>
-                                                    </div>
-                                                    <div class="product-action-2">
-                                                        <a title="Add to cart"
-                                                            href="{{ route('add-to-cart', $product->slug) }}">Add
-                                                            to cart</a>
-                                                    </div>
-                                                </div>
-                                                {{-- Rest of your product card code --}}
                                             </div>
-                                            <div class="product-content">
+                                            <div class="product-content ">
                                                 <h3><a
                                                         href="{{ route('product-detail', $product->slug) }}">{{ $product->title }}</a>
                                                 </h3>

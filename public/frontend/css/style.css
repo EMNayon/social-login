@@ -1921,7 +1921,7 @@ Version:1.0
 	position: absolute;
 	left: 0;
 	bottom: 0;
-	text-align: left;
+	text-align: center;
 	z-index: 99;
 	-webkit-transition: all 250ms ease-out;
 	-o-transition: all 250ms ease-out;
