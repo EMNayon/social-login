@@ -55,3 +55,8 @@
                     @else
                         <h4 class="text-warning" style="margin:100px auto;">There are no products.</h4>
                     @endif --}}
+
+
+
+
+ALTER TABLE `orders` ADD `product_id` INT(255) NULL AFTER `user_id`;

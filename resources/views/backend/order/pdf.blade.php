@@ -137,13 +137,17 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @dd($order->product->title)
+
                     @foreach ($order->cart_info as $cart)
                         @php
                             $product = DB::table('products')
                                 ->select('title')
                                 ->where('id', $cart->product_id)
                                 ->get();
+                            // dd($product);
                         @endphp
+                        @dd($product)
                         <tr>
                             <td><span>
                                     @foreach ($product as $pro)

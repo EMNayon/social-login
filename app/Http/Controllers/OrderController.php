@@ -57,15 +57,16 @@ class OrderController extends Controller
             'email' => 'string|required',
         ]);
         // dd( $request->all());
-
+        // dd(session()->has('checkout_product'));
         if (session()->has('checkout_product')) {
             $checkoutProduct = session('checkout_product');
-            // dd($checkoutProduct['size']);
+            // dd($checkoutProduct);
             if (!$checkoutProduct) {
                 return back()->with('error', 'Product data is missing!');
             }
 
             // Create order
+            // dd($request->all());
             $order = new Order();
             $order_data = $request->all();
 
@@ -80,6 +81,7 @@ class OrderController extends Controller
             $order_data['total_amount'] = $checkoutProduct['sub_total_price'] + $shipping;
             $order_data['color'] = $checkoutProduct['color'];
             $order_data['size'] = $checkoutProduct['size'];
+            $order_data['product_id'] = $checkoutProduct['product_id'];
 
             if (session('coupon')) {
                 $order_data['coupon'] = session('coupon')['value'];
@@ -98,6 +100,8 @@ class OrderController extends Controller
             session()->forget('checkout_product');
 
         } else {
+
+            dd($request->all());
             if (empty(Cart::where('user_id', auth()->user()->id)->where('order_id', null)->first())) {
                 request()->session()->flash('error', 'Cart is Empty !');
                 return back();

@@ -250,7 +250,7 @@ class CartController extends Controller
 
     public function checkout(Request $request)
     {
-
+        dd($request->all());
         return view('frontend.pages.checkout');
     }
 

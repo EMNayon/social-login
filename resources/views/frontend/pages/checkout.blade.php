@@ -420,7 +420,7 @@
                                         <!-- Show Cart Details -->
                                         <ul>
                                             <li class="order_subtotal" data-price="{{ Helper::totalCartPrice() }}">
-                                                Sub Total <span>BDT {{ number_format(Helper::totalCartPrice(), 2) }}</span>
+                                                Sub Total  <span>BDT {{ number_format(Helper::totalCartPrice(), 2) }}</span>
                                             </li>
                                             <li class="shipping">
                                                 Shipping Cost
