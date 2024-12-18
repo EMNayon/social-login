@@ -88,7 +88,6 @@ class OrderController extends Controller
                 $order_data['total_amount'] -= session('coupon')['value'];
             }
 
-
             $order_data['status'] = "new";
             $order_data['payment_method'] = 'cod';
             $order_data['payment_status'] = 'Unpaid';
@@ -101,7 +100,6 @@ class OrderController extends Controller
 
         } else {
 
-            dd($request->all());
             if (empty(Cart::where('user_id', auth()->user()->id)->where('order_id', null)->first())) {
                 request()->session()->flash('error', 'Cart is Empty !');
                 return back();
@@ -116,6 +114,9 @@ class OrderController extends Controller
             // return session('coupon')['value'];
             $order_data['sub_total'] = Helper::totalCartPrice();
             $order_data['quantity'] = Helper::cartCount();
+            $order_data['color'] = Helper::getCartColor();
+            $order_data['size'] = Helper::getCartSize();
+            $order_data['product_id'] = Helper::getCartProductId();
             if (session('coupon')) {
                 $order_data['coupon'] = session('coupon')['value'];
             }
@@ -140,6 +141,7 @@ class OrderController extends Controller
 
             $order->fill($order_data);
             $status = $order->save();
+
             if ($order)
             // dd($order->id);
             {

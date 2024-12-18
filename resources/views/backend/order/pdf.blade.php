@@ -137,27 +137,15 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @dd($order->product->title)
-
-                    @foreach ($order->cart_info as $cart)
-                        @php
-                            $product = DB::table('products')
-                                ->select('title')
-                                ->where('id', $cart->product_id)
-                                ->get();
-                            // dd($product);
-                        @endphp
-                        @dd($product)
-                        <tr>
-                            <td><span>
-                                    @foreach ($product as $pro)
-                                        {{ $pro->title }}
-                                    @endforeach
-                                </span></td>
-                            <td>x{{ $cart->quantity }}</td>
-                            <td><span>${{ number_format($cart->price, 2) }}</span></td>
-                        </tr>
-                    @endforeach
+                    <tr>
+                        <td>
+                            <span>{{ $order->product->title }}}</span><br>
+                            {{ $order->color }} <br>
+                            {{ $order->size }}
+                        </td>
+                        <td>x {{ $order->quantity }}</td>
+                        <td><span>BDT {{ number_format($order->total_amount, 2) }}</span></td>
+                    </tr>
                 </tbody>
                 <tfoot>
                     <tr>
@@ -165,13 +153,7 @@
                         <th scope="col" class="text-right">Subtotal:</th>
                         <th scope="col"> <span>${{ number_format($order->sub_total, 2) }}</span></th>
                     </tr>
-                    {{-- @if (!empty($order->coupon))
-        <tr>
-          <th scope="col" class="empty"></th>
-          <th scope="col" class="text-right">Discount:</th>
-          <th scope="col"><span>-{{$order->coupon->discount(Helper::orderPrice($order->id, $order->user->id))}}{{Helper::base_currency()}}</span></th>
-        </tr>
-      @endif --}}
+
                     <tr>
                         <th scope="col" class="empty"></th>
                         @php

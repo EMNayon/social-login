@@ -83,6 +83,9 @@
                         <option value="M">Medium (M)</option>
                         <option value="L">Large (L)</option>
                         <option value="XL">Extra Large (XL)</option>
+                        <option value="48">48</option>
+                        <option value="52">52</option>
+                        <option value="56">56</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -93,6 +96,8 @@
                         <option value="Black"> Black</option>
                         <option value="Blue">Blue</option>
                         <option value="Green">Green</option>
+                        <option value="White">White</option>
+                        <option value="Orange">Orange</option>
                     </select>
                 </div>
 

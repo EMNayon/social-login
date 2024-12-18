@@ -96,6 +96,9 @@
                             <option value="M" @if (in_array('M', $data)) selected @endif>Medium</option>
                             <option value="L" @if (in_array('L', $data)) selected @endif>Large</option>
                             <option value="XL" @if (in_array('XL', $data)) selected @endif>Extra Large</option>
+                            <option value="48" @if (in_array('48', $data)) selected @endif>48</option>
+                            <option value="52" @if (in_array('52', $data)) selected @endif>52</option>
+                            <option value="56" @if (in_array('56', $data)) selected @endif>56</option>
                         @endforeach
                     </select>
                 </div>
@@ -113,6 +116,8 @@
                             <option value="Black" @if (in_array('Black', $data)) selected @endif>Black</option>
                             <option value="Blue" @if (in_array('Blue', $data)) selected @endif>Blue</option>
                             <option value="Green" @if (in_array('Green', $data)) selected @endif>Green</option>
+                            <option value="White"  @if (in_array('White', $data)) selected @endif>White</option>
+                            <option value="Orange"  @if (in_array('Orange', $data)) selected @endif>Orange</option>
                         @endforeach
                     </select>
                 </div>

@@ -105,6 +105,33 @@ class Helper{
             return 0;
         }
     }
+
+    public static function getCartColor($user_id=''){
+        if(Auth::check()){
+            if($user_id=="") $user_id=auth()->user()->id;
+            return Cart::where('user_id', $user_id)->where('order_id', null)->value('color');
+        }else{
+            return 0;
+        }
+    }
+
+    public static function getCartSize($user_id=''){
+        if(Auth::check()){
+            if($user_id=="") $user_id=auth()->user()->id;
+            return Cart::where('user_id', $user_id)->where('order_id', null)->value('size');
+        }else{
+            return 0;
+        }
+    }
+
+    public static function getCartProductId($user_id=''){
+        if(Auth::check()){
+            if($user_id=="") $user_id=auth()->user()->id;
+            return Cart::where('user_id', $user_id)->where('order_id', null)->value('product_id');
+        }else{
+            return 0;
+        }
+    }
     // Total amount cart
     public static function totalCartPrice($user_id=''){
         if(Auth::check()){
